@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Office Booking - Danh sách phòng họp{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Danh sách phòng họp</h1>
+    <p>Lọc theo tầng, trạng thái hoặc tìm kiếm theo tên phòng và thiết bị</p>
+  </div>
+</div>
+
+<main class="section">
+  <div class="container">
+    <section class="availability-panel">
+      <div class="availability-heading">
+        <h3>🕒 Kiểm tra phòng trống theo khung giờ</h3>
+        <p>Chọn ngày và khung giờ để xem phòng nào đang còn trống trước khi đặt</p>
+      </div>
+      <form id="availability-form" class="availability-form">
+        <div class="form-field">
+          <label for="avail-date">Ngày</label>
+          <input type="date" id="avail-date" class="select-input" required />
+        </div>
+        <div class="form-field">
+          <label for="avail-start">Từ giờ</label>
+          <input type="time" id="avail-start" class="select-input" value="08:00" required />
+        </div>
+        <div class="form-field">
+          <label for="avail-end">Đến giờ</label>
+          <input type="time" id="avail-end" class="select-input" value="09:00" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Kiểm tra</button>
+          <button type="button" id="avail-reset" class="btn outline-navy">Đặt lại</button>
+        </div>
+      </form>
+      <div id="availability-result" class="availability-result" hidden></div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-group" id="floor-filters">
+        <button class="filter-chip active" data-floor="all">Tất cả tầng</button>
+        <button class="filter-chip" data-floor="1">Tầng 1</button>
+        <button class="filter-chip" data-floor="2">Tầng 2</button>
+        <button class="filter-chip" data-floor="3">Tầng 3</button>
+      </div>
+      <div class="filter-group">
+        <select id="status-filter" class="select-input">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="active">Hoạt động</option>
+          <option value="maintenance">Bảo trì</option>
+        </select>
+        <input type="text" id="search-input" class="search-input" placeholder="Tìm theo tên phòng, thiết bị..." />
+      </div>
+    </div>
+
+    <div class="room-grid" id="room-grid">
+      <p class="no-results">Đang tải dữ liệu...</p>
+    </div>
+  </div>
+</main>
+{% endblock %}

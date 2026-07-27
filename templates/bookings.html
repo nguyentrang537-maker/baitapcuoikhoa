@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Office Booking - Lịch sử đặt phòng{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+  <div class="container">
+    <h1>Lịch sử đặt phòng họp</h1>
+    <p>Theo dõi toàn bộ lịch đặt phòng của các phòng ban trong công ty</p>
+  </div>
+</div>
+
+<main class="section">
+  <div class="container">
+    <div class="summary-cards" id="booking-summary"></div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <select id="room-filter" class="select-input">
+          <option value="all">Tất cả phòng</option>
+        </select>
+        <input type="date" id="date-filter" class="select-input" />
+      </div>
+      <div class="filter-group">
+        <input type="text" id="booking-search" class="search-input" placeholder="Tìm theo người đặt, phòng ban, mục đích..." />
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="bookings-table">
+        <thead>
+          <tr>
+            <th>Mã đặt phòng</th>
+            <th>Phòng họp</th>
+            <th>Ngày</th>
+            <th>Giờ</th>
+            <th>Người đặt</th>
+            <th>Phòng ban</th>
+            <th>Mục đích</th>
+          </tr>
+        </thead>
+        <tbody id="bookings-tbody">
+          <tr><td colspan="7" class="no-results">Đang tải dữ liệu...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px; color: var(--text-muted); font-size:0.9rem;">
+      Hiển thị <strong id="booking-count">0</strong> lịch đặt phòng
+    </p>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Office Booking - Trang chủ{% endblock %}
+
+{% block content %}
+<main>
+  <section class="carousel">
+    <div class="carousel-track">
+      <div class="carousel-slide">
+        <img src="{{ url_for('static', filename='images/banner.png') }}" alt="Office Booking banner" />
+        <div class="carousel-caption">
+          <h2>Hệ thống đặt phòng họp thông minh</h2>
+          <p>Quản lý và đặt phòng họp văn phòng nhanh chóng, minh bạch, mọi lúc mọi nơi.</p>
+          <a href="{{ url_for('rooms_page') }}" class="btn outline">Xem danh sách phòng</a>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="{{ url_for('static', filename='images/banner-home.jfif') }}" alt="Không gian văn phòng hiện đại" />
+        <div class="carousel-caption">
+          <h2>Không gian họp chuyên nghiệp</h2>
+          <p>Đầy đủ tiện nghi: máy chiếu, TV, hệ thống hội nghị trực tuyến cho mọi cuộc họp.</p>
+          <a href="{{ url_for('rooms_page') }}" class="btn outline">Khám phá ngay</a>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="{{ url_for('static', filename='images/office-home.jfif') }}" alt="Văn phòng làm việc" />
+        <div class="carousel-caption">
+          <h2>Đặt phòng chỉ trong vài giây</h2>
+          <p>Theo dõi lịch sử đặt phòng minh bạch, tránh trùng lịch giữa các phòng ban.</p>
+          <a href="{{ url_for('bookings_page') }}" class="btn outline">Xem lịch sử đặt phòng</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn prev" aria-label="Trước">&#10094;</button>
+    <button class="carousel-btn next" aria-label="Sau">&#10095;</button>
+    <div class="carousel-dots"></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Phòng họp mới nhất</h2>
+      <p class="section-subtitle">Những phòng họp vừa được cập nhật trong hệ thống Office Booking</p>
+      <div class="room-grid" id="latest-rooms">
+        <p class="no-results">Đang tải dữ liệu...</p>
+      </div>
+      <div style="text-align:center; margin-top: 30px;">
+        <a href="{{ url_for('rooms_page') }}" class="btn">Xem tất cả phòng họp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-strip">
+    <div class="container">
+      <div>
+        <h4>6+</h4>
+        <p>Phòng họp đa dạng quy mô</p>
+      </div>
+      <div>
+        <h4>3</h4>
+        <p>Tầng làm việc được trang bị</p>
+      </div>
+      <div>
+        <h4>100%</h4>
+        <p>Minh bạch lịch sử đặt phòng</p>
+      </div>
+      <div>
+        <h4>24/7</h4>
+        <p>Truy cập đặt phòng mọi lúc</p>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

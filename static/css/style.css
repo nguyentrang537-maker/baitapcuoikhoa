@@ -1,0 +1,871 @@
+/* ==========================================================================
+   Office Booking — style.css
+   Palette lấy theo logo: navy #0f2545, teal #3fbf9e
+   ========================================================================== */
+
+:root {
+  --navy: #0f2545;
+  --navy-light: #1c3a63;
+  --teal: #3fbf9e;
+  --teal-dark: #2fa285;
+  --teal-light: #e6f7f2;
+  --bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --text: #1c1f26;
+  --text-muted: #6b7280;
+  --border: #e3e7ee;
+  --danger: #e0563f;
+  --danger-bg: #fdeae6;
+  --success: #2fa285;
+  --success-bg: #e6f7f2;
+  --shadow: 0 2px 10px rgba(15, 37, 69, 0.08);
+  --shadow-lg: 0 10px 30px rgba(15, 37, 69, 0.15);
+  --radius: 12px;
+  --header-h: 72px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------------- Header ---------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  height: var(--header-h);
+}
+
+.site-header .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+.brand img {
+  height: 44px;
+  width: 44px;
+  object-fit: contain;
+}
+
+.brand small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--teal-dark);
+  letter-spacing: 0.5px;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 6px;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--navy);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+}
+
+.main-nav a.active {
+  background: var(--navy);
+  color: #fff;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nav-toggle span {
+  width: 24px;
+  height: 2.5px;
+  background: var(--navy);
+  border-radius: 2px;
+}
+
+/* ---------------- Carousel ---------------- */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--navy);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  height: 100%;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  position: relative;
+  height: 420px;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+
+.carousel-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.carousel-caption h2 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.carousel-caption p {
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin-bottom: 18px;
+  opacity: 0.95;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  z-index: 5;
+}
+
+.carousel-btn:hover {
+  background: var(--teal);
+}
+
+.carousel-btn.prev {
+  left: 20px;
+}
+
+.carousel-btn.next {
+  right: 20px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.carousel-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-dots button.active {
+  background: var(--teal);
+  transform: scale(1.2);
+}
+
+/* ---------------- Section headings ---------------- */
+.section {
+  padding: 56px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 1.8rem;
+  color: var(--navy);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+
+/* ---------------- Room Grid & Cards ---------------- */
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+}
+
+.room-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.room-card-img {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.room-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.room-card:hover .room-card-img img {
+  transform: scale(1.08);
+}
+
+.room-status {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.room-status.active {
+  background: var(--success);
+}
+
+.room-status.maintenance {
+  background: var(--danger);
+}
+
+.room-card-body {
+  padding: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-card-body h3 {
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+.room-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.room-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.room-equipment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.room-card-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  background: var(--teal-dark);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.btn.outline:hover {
+  background: #fff;
+  color: var(--navy);
+}
+
+.btn.small {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+.btn:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* ---------------- Filters ---------------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.filter-chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--navy);
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--teal);
+}
+
+.filter-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.search-input,
+.select-input {
+  padding: 9px 14px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus,
+.select-input:focus {
+  border-color: var(--teal);
+}
+
+.no-results {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 0;
+  font-size: 1.05rem;
+}
+
+/* ---------------- Availability checker (Kiểm tra phòng trống) ---------------- */
+.availability-panel {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 26px 28px;
+  margin-bottom: 26px;
+  color: #fff;
+}
+
+.availability-heading h3 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.availability-heading p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.availability-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.availability-form .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.availability-form label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.availability-form .select-input {
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid transparent;
+}
+
+.availability-form .form-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.btn.outline-navy {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.btn.outline-navy:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+}
+
+.availability-result {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.availability-result strong {
+  color: var(--teal);
+  font-size: 1.1rem;
+}
+
+.availability-result.all-busy strong {
+  color: #ffb199;
+}
+
+/* Availability flag hiển thị trên từng room-card sau khi kiểm tra */
+.avail-flag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.avail-flag.free {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.avail-flag.busy {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+@media (max-width: 720px) {
+  .availability-panel {
+    padding: 20px;
+  }
+
+  .availability-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .availability-form .form-field {
+    min-width: 0;
+  }
+
+  .availability-form .form-actions {
+    margin-left: 0;
+    justify-content: stretch;
+  }
+
+  .availability-form .form-actions .btn {
+    flex: 1;
+  }
+}
+
+/* ---------------- Page banner ---------------- */
+.page-banner {
+  background: linear-gradient(120deg, var(--navy), var(--navy-light));
+  color: #fff;
+  padding: 46px 0;
+  text-align: center;
+}
+
+.page-banner h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-banner p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------------- Booking table ---------------- */
+.table-wrap {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+table.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.bookings-table th,
+.bookings-table td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.bookings-table th {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  font-weight: 600;
+}
+
+.bookings-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.bookings-table tbody tr:hover {
+  background: var(--teal-light);
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  display: inline-block;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  border-left: 5px solid var(--teal);
+}
+
+.summary-card .num {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.summary-card .label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------------- About strip ---------------- */
+.about-strip {
+  background: var(--navy);
+  color: #fff;
+  padding: 44px 0;
+}
+
+.about-strip .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.about-strip h4 {
+  font-size: 1.6rem;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+
+.about-strip p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+}
+
+/* ---------------- Footer ---------------- */
+.site-footer {
+  background: #0b1b33;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 30px 0;
+  margin-top: auto;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.site-footer strong {
+  color: #fff;
+}
+
+/* ---------------- Toast ---------------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  z-index: 1000;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast.error {
+  background: var(--danger);
+}
+
+/* fade-in animation for dynamically loaded cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 860px) {
+  .carousel-slide {
+    height: 320px;
+  }
+
+  .carousel-caption h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    background: #fff;
+    box-shadow: var(--shadow);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .main-nav.open {
+    max-height: 300px;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    padding: 10px 20px;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 12px 10px;
+  }
+
+  .carousel-slide {
+    height: 240px;
+  }
+
+  .carousel-caption h2 {
+    font-size: 1.25rem;
+  }
+
+  .carousel-caption p {
+    font-size: 0.9rem;
+  }
+
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .section {
+    padding: 36px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand span {
+    display: none;
+  }
+}
